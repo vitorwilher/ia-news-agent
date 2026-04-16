@@ -1,14 +1,41 @@
-# ia-news-agent
+# IA News Agent
 
-Estrutura inicial para um agente de notícias com ingestão, processamento, RAG e API.
+Um projeto base para construir um agente de notícias com pipeline de ingestão, processamento, recuperação contextual com RAG e exposição via API.
 
-## Estrutura
+## Visão Geral
 
-- `data/`: armazenamento local de arquivos e artefatos
-- `src/`: módulos principais do pipeline
-- `api/`: aplicação da API
+O objetivo deste repositório é servir como ponto de partida para um sistema capaz de:
 
-## Como começar
+- coletar notícias de múltiplas fontes
+- tratar e estruturar o conteúdo bruto
+- enriquecer a busca com contexto usando RAG
+- disponibilizar resultados por uma API simples
+
+## Estrutura do Projeto
+
+```text
+ia-news-agent/
+├── data/
+├── src/
+│   ├── ingestion.py
+│   ├── processing.py
+│   ├── rag.py
+│   └── pipeline.py
+├── api/
+│   └── app.py
+├── requirements.txt
+└── README.md
+```
+
+## Módulos
+
+- `src/ingestion.py`: ponto de entrada para captura de notícias
+- `src/processing.py`: limpeza, normalização e enriquecimento dos dados
+- `src/rag.py`: recuperação de contexto e geração assistida
+- `src/pipeline.py`: orquestração das etapas principais
+- `api/app.py`: API FastAPI para expor o projeto
+
+## Como Rodar Localmente
 
 ```bash
 python -m venv .venv
@@ -17,9 +44,26 @@ pip install -r requirements.txt
 uvicorn api.app:app --reload
 ```
 
-## Próximos passos
+Depois, acesse:
 
-- implementar ingestão de fontes de notícia
-- normalizar e enriquecer documentos
-- conectar a base vetorial para RAG
-- orquestrar o pipeline fim a fim
+- `http://127.0.0.1:8000/`
+- `http://127.0.0.1:8000/pipeline`
+
+## Roadmap Inicial
+
+- integrar fontes reais de notícias
+- criar persistência em `data/`
+- adicionar indexação vetorial para RAG
+- expor endpoints para consulta e monitoramento
+- preparar ambiente para deploy
+
+## Stack Atual
+
+- Python
+- FastAPI
+- Uvicorn
+- Pydantic
+
+## Status
+
+Projeto em fase inicial, com estrutura base pronta para evolução.
