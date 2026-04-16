@@ -1,15 +1,13 @@
 # IA News Agent
 
-Um projeto base para construir um agente de notícias com pipeline de ingestão, processamento, recuperação contextual com RAG e exposição via API.
+MVP de um agente de notícias com ingestão, processamento, busca contextual simples e API em FastAPI.
 
-## Visão Geral
+## O Que Este MVP Faz
 
-O objetivo deste repositório é servir como ponto de partida para um sistema capaz de:
-
-- coletar notícias de múltiplas fontes
-- tratar e estruturar o conteúdo bruto
-- enriquecer a busca com contexto usando RAG
-- disponibilizar resultados por uma API simples
+- gera uma coleção inicial de notícias de exemplo
+- processa e normaliza os dados
+- salva os artigos tratados em `data/processed_news.json`
+- expõe endpoints para rodar o pipeline, listar notícias e buscar contexto
 
 ## Estrutura do Projeto
 
@@ -29,11 +27,11 @@ ia-news-agent/
 
 ## Módulos
 
-- `src/ingestion.py`: ponto de entrada para captura de notícias
-- `src/processing.py`: limpeza, normalização e enriquecimento dos dados
-- `src/rag.py`: recuperação de contexto e geração assistida
-- `src/pipeline.py`: orquestração das etapas principais
-- `api/app.py`: API FastAPI para expor o projeto
+- `src/ingestion.py`: cria o lote bruto inicial de notícias
+- `src/processing.py`: normaliza, resume e extrai palavras-chave
+- `src/rag.py`: faz busca contextual por interseção de termos
+- `src/pipeline.py`: orquestra o pipeline e persiste os dados
+- `api/app.py`: expõe o MVP via FastAPI
 
 ## Como Rodar Localmente
 
@@ -44,26 +42,24 @@ pip install -r requirements.txt
 uvicorn api.app:app --reload
 ```
 
-Depois, acesse:
+## Endpoints
 
-- `http://127.0.0.1:8000/`
-- `http://127.0.0.1:8000/pipeline`
+- `GET /`: status da API
+- `POST /pipeline/run`: executa ingestão e processamento
+- `GET /news`: lista os artigos processados
+- `GET /news/{article_id}`: retorna um artigo específico
+- `GET /search?query=...`: busca contexto nos artigos
 
-## Roadmap Inicial
+## Exemplo de Fluxo
 
-- integrar fontes reais de notícias
-- criar persistência em `data/`
-- adicionar indexação vetorial para RAG
-- expor endpoints para consulta e monitoramento
-- preparar ambiente para deploy
+1. Executar `POST /pipeline/run`
+2. Consultar `GET /news`
+3. Buscar por tema em `GET /search?query=credito empresas`
 
-## Stack Atual
+## Próximos Passos
 
-- Python
-- FastAPI
-- Uvicorn
-- Pydantic
-
-## Status
-
-Projeto em fase inicial, com estrutura base pronta para evolução.
+- conectar uma fonte real de notícias via RSS ou API
+- adicionar banco vetorial para um RAG mais robusto
+- criar filtros por categoria, fonte e data
+- adicionar testes automatizados
+- preparar deploy da API
